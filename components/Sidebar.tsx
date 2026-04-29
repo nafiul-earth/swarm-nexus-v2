@@ -15,6 +15,9 @@ import {
   ShieldCheck,
   KeyRound,
   Factory,
+  Lightbulb,
+  History,
+  Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
 import { SAMPLE_ORGANIZATION } from "@/lib/mockData";
@@ -26,9 +29,12 @@ const NAV = [
   { href: "/partners", label: "Partner onboarding", icon: Plug },
   { href: "/policy-packs", label: "Policy packs", icon: ShieldCheck },
   { href: "/physical", label: "Physical layer", icon: Factory },
-  { href: "/trust-spine", label: "Trust spine", icon: KeyRound },
   { href: "/processes", label: "Processes", icon: Network },
   { href: "/cases", label: "Cases", icon: Briefcase },
+  { href: "/plan", label: "Plan mode", icon: Sparkles },
+  { href: "/knowledge", label: "Knowledge", icon: Lightbulb },
+  { href: "/replay", label: "Replay & audit", icon: History },
+  { href: "/trust-spine", label: "Trust spine", icon: KeyRound },
   { href: "/executive", label: "Executive view", icon: LineChart },
 ];
 

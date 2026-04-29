@@ -7,6 +7,7 @@ import {
   AlertOctagon,
   CheckCircle2,
   History,
+  Sparkles,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import PageHeader from "@/components/PageHeader";
@@ -46,6 +47,20 @@ export default function CaseDetailPage() {
         subtitle={c.description}
         right={
           <div className="flex items-center gap-3 flex-wrap justify-end">
+            <Link
+              href={`/plan/${c.id}`}
+              className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md bg-accent/15 border border-accent/30 text-accent-glow"
+            >
+              <Sparkles className="w-3 h-3" />
+              Plan view
+            </Link>
+            <Link
+              href={`/replay/${c.id}`}
+              className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md border border-border text-ink-muted hover:text-ink hover:border-accent/40"
+            >
+              <History className="w-3 h-3" />
+              Replay
+            </Link>
             <Link
               href="/cases"
               className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md border border-border text-ink-muted hover:text-ink hover:border-accent/40"

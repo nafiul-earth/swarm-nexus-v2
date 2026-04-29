@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { ChevronRight, Sparkles } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import Pill from "@/components/Pill";
+import { useStore } from "@/lib/store";
+import { CASE_PLANS } from "@/lib/planData";
+import { formatEUR, formatTimeAgo } from "@/lib/format";
+import { SAMPLE_ORGANIZATION } from "@/lib/mockData";
+
+export default function PlanIndexPage() {
+  const cases = useStore((s) => s.cases);
+  const processes = useStore((s) => s.processes);
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={`${SAMPLE_ORGANIZATION.name} · Plan mode`}
+        title="Pick a case to plan"
+        subtitle="Three-plan view per case. Approve, switch, influence, or open agent reasoning."
+      />
+      <div className="p-6 max-w-[1300px]">
+        <ul className="rounded-lg border border-border bg-bg-panel/60 divide-y divide-border">
+          {cases.map((c) => {
+            const proc = processes.find((p) => p.id === c.processId);
+            const plans = CASE_PLANS.filter((p) => p.caseId === c.id);
+            const recommended = plans.find((p) => p.status === "recommended");
+            return (
+              <li key={c.id}>
+                <Link
+                  href={`/plan/${c.id}`}
+                  className="grid grid-cols-12 items-center gap-3 px-4 py-3 hover:bg-bg-subtle/40 transition-colors"
+                >
+                  <div className="col-span-12 md:col-span-5 min-w-0">
+                    <div className="text-sm text-ink font-medium truncate">
+                      {c.title}
+                    </div>
+                    <div className="text-[11px] text-ink-dim mt-0.5">
+                      {proc?.name} · opened {formatTimeAgo(c.createdAt)}
+                    </div>
+                  </div>
+                  <div className="col-span-4 md:col-span-3 text-[11px] text-ink-dim font-mono">
+                    {plans.length} plan{plans.length === 1 ? "" : "s"}
+                  </div>
+                  <div className="col-span-4 md:col-span-3 min-w-0">
+                    {recommended ? (
+                      <span className="text-[11px] text-ink-muted truncate inline-flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-accent-glow shrink-0" />
+                        rec: {recommended.title}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-ink-dim italic">
+                        no plans
+                      </span>
+                    )}
+                  </div>
+                  <div className="col-span-4 md:col-span-1 flex justify-end">
+                    <span className="inline-flex items-center gap-1 text-xs text-accent-glow">
+                      Open
+                      <ChevronRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
+  );
+}

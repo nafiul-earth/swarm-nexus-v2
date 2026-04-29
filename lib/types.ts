@@ -440,6 +440,43 @@ export interface DecisionOption {
   kpiImpact: { kpi: string; delta: string }[];
 }
 
+// ----- Plan mode (richer 3-plan view, not a modal) -----
+export type PlanStatus = "recommended" | "alternative";
+
+export interface PlanKpiImpact {
+  kpi: string;
+  weight: number;             // KPI weight as displayed in plan header
+  value: string;              // e.g. "Sep 12 GA"
+  caption?: string;           // e.g. "Below 0.20 threshold"
+  variantText: string;        // e.g. "+8 days vs Plan A"
+  variantTone: "ok" | "warn" | "danger" | "info" | "neutral";
+}
+
+export interface CasePlan {
+  id: ID;
+  caseId: ID;
+  label: string;              // "Plan A"
+  title: string;              // "Sep 12 GA with August retail seeding"
+  status: PlanStatus;
+  score: number;              // 0..1
+  description: string;
+  impacts: PlanKpiImpact[];
+  reasoning: string[];        // bullet points of agent reasoning
+}
+
+// ----- Knowledge nav: subject-matter experts -----
+export type KnowledgeStatus = "parsed" | "gap" | "draft";
+
+export interface SubjectMatterExpert {
+  id: ID;
+  name: string;
+  role: string;
+  team: string;
+  context: string;
+  ageDays: number;
+  status: KnowledgeStatus;
+}
+
 export type CaseStatus = "open" | "in_progress" | "escalated" | "resolved";
 
 export interface Case {
