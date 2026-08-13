@@ -18,8 +18,7 @@ import PageHeader from "@/components/PageHeader";
 import { SAMPLE_ORGANIZATION } from "@/lib/mockData";
 
 // =============================================================
-// /architecture — three-layer Continuum overview.
-// Mirrors the reference architecture slide in the pitch deck.
+// /architecture — three-layer runtime overview.
 // =============================================================
 
 export default function ArchitecturePage() {
@@ -28,7 +27,7 @@ export default function ArchitecturePage() {
       <PageHeader
         eyebrow={`${SAMPLE_ORGANIZATION.name} · Architecture`}
         title="One substrate. Three layers. Closed loop."
-        subtitle="Continuum sits between the business systems that plan and the physical execution that delivers — sensing, deciding, actuating, and proving in one runtime."
+        subtitle="The runtime sits between the business systems that plan and the physical execution that delivers — sensing, deciding, actuating, and proving in one loop."
         right={
           <div className="flex items-center gap-2">
             <Link
@@ -50,7 +49,7 @@ export default function ArchitecturePage() {
         <Layer
           tone="info"
           title="Business systems layer"
-          subtitle="ERP · WMS · TMS · OMS · EDI partner network · carrier APIs · watsonx Orchestrate agents"
+          subtitle="ERP · WMS · TMS · OMS · EDI partner network · carrier APIs · orchestration agents"
           items={[
             "SAP S/4HANA",
             "Manhattan WMS",
@@ -58,7 +57,7 @@ export default function ArchitecturePage() {
             "OMS",
             "Sterling B2B partners",
             "Carrier APIs",
-            "watsonx Orchestrate",
+            "Orchestration layer",
           ]}
         />
 
@@ -67,7 +66,7 @@ export default function ArchitecturePage() {
           right="decisions · actions · evidence"
         />
 
-        <Continuum />
+        <RuntimeBand />
 
         <FlowDownArrow
           left="commands · routes · policies"
@@ -99,11 +98,11 @@ export default function ArchitecturePage() {
 
         {/* Footer copy */}
         <div className="rounded-lg border border-border bg-bg-panel/40 p-4 text-xs text-ink-muted leading-relaxed max-w-3xl">
-          All four substrate components ship as managed services on OpenShift
-          and integrate natively with DecisionMesh, watsonx.governance, and
-          Guardium AI Security. Each component is exposed as an MCP server so
-          non-IBM agents (Claude, OpenAI, customer-built) can call them —
-          Continuum monetizes the substrate, not the agents on top.
+          All four substrate components ship as managed services and integrate
+          with the decision mesh, policy governance, and runtime security
+          controls. Each component is exposed as an MCP server so external
+          agents (Claude, OpenAI, customer-built) can call them — the product
+          is the substrate, not the agents on top.
         </div>
       </div>
     </>
@@ -162,7 +161,7 @@ function Layer({
 
 // ---------- the four-component band ----------
 
-function Continuum() {
+function RuntimeBand() {
   const cards = [
     {
       key: "tc",
@@ -206,14 +205,14 @@ function Continuum() {
       <div className="flex items-baseline justify-between mb-3">
         <div>
           <div className="text-[11px] uppercase tracking-widest text-accent-glow">
-            watsonx Continuum · cognitive runtime
+            SwarmNexus · cognitive runtime
           </div>
           <div className="text-base font-semibold tracking-tight">
             Senses · Reasons · Decides · Actuates · Proves
           </div>
         </div>
         <div className="text-[10px] text-ink-dim font-mono">
-          peer to Orchestrate · GoalNexus · governance · DecisionMesh
+          peer to orchestration · SwarmNexus · governance · decision mesh
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">

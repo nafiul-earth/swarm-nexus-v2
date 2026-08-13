@@ -100,7 +100,7 @@ export default function PhysicalExecutionPage() {
         })}
 
         <div className="rounded-lg border border-border bg-bg-panel/40 p-4 text-xs text-ink-muted leading-relaxed max-w-3xl">
-          The physical layer is governed end-to-end by the same Continuum
+          The physical layer is governed end-to-end by the same
           runtime that drives the business systems above. Robots, dock doors,
           and IoT sensors speak their native protocols (VDA 5050, ROS 2, OPC
           UA, MQTT) — translated and reasoned over by the substrate, not by

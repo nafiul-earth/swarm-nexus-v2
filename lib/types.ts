@@ -100,7 +100,7 @@ export interface Organization {
 
 // ----- Industry policy packs -----
 // Pre-built, regulator-grade policy + KPI bundles attachable to a
-// process. Maps to the Continuum "Goal-Policy Compiler" sector packs.
+// process. Maps to Goal-Policy Compiler sector packs.
 
 export interface PolicyPack {
   id: ID;
@@ -170,7 +170,7 @@ export interface Partner {
   protocol: PartnerProtocol;
   documentSamplesCount: number;
   startedAt: string;
-  // Days the legacy gateway would take vs Continuum estimate.
+  // Days the legacy gateway would take vs runtime estimate.
   legacyDays: number;
   continuumDays: number;
   phases: PartnerOnboardingPhaseRun[];
@@ -404,10 +404,10 @@ export interface ActivityEntry {
   taskId?: ID;
   // Trust & Evidence Spine: a content-derived hash that anchors this
   // entry to the previous one. Mocked client-side, but visible to demo
-  // the regulator-grade audit-trail framing from the Continuum deck.
+  // the regulator-grade audit-trail framing used in the demo.
   hash?: string;
   prevHash?: string;
-  signedBy?: string;     // e.g. "continuum-runtime-key-04"
+  signedBy?: string;     // e.g. "runtime-key-04"
 }
 
 export interface ConfidencePoint {

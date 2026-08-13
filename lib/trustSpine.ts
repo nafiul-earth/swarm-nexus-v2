@@ -4,7 +4,7 @@ import type { ActivityEntry, Case } from "./types";
 // Trust & Evidence Spine — mocked content-hash chain.
 // Each activity entry is anchored to the previous one with a
 // deterministic 64-bit hash (FNV-1a), formatted as 0x… for the UI.
-// Real Continuum signs at the runtime; this is a visual stand-in.
+// A production runtime signs here; this is a visual stand-in.
 // =============================================================
 
 function fnv1a(input: string): string {
@@ -22,7 +22,7 @@ function shortHash(h: string): string {
   return `0x${h.slice(0, 4)}…${h.slice(-4)}`;
 }
 
-const KEY_ID = "continuum-runtime-key-04";
+const KEY_ID = "runtime-key-04";
 
 function hashEntry(prev: string, e: ActivityEntry): string {
   const payload = [

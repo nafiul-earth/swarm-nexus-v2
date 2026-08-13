@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 
 // =============================================================
 // /policy-packs — Industry policy pack catalog
-// Goal-Policy Compiler "sector packs" from the Continuum deck.
+// Goal-Policy Compiler "sector packs" from the architecture deck.
 // Standalone page; does not modify the Studio.
 // =============================================================
 

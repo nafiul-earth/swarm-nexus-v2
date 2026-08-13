@@ -26,7 +26,7 @@ import { SAMPLE_ORGANIZATION } from "@/lib/mockData";
 // =============================================================
 // /partners — Universal Translation Cortex
 // Each partner is an onboarding "run" with 6 phases. Mirrors the
-// Use Case 1 wedge: 6 weeks (legacy) → 3 days (Continuum).
+// Use Case 1 wedge: 6 weeks (legacy) → 3 days (runtime).
 // =============================================================
 
 export default function PartnersPage() {
@@ -91,7 +91,7 @@ export default function PartnersPage() {
             tone="warn"
           />
           <Stat
-            label="Avg Continuum onboarding"
+            label="Avg runtime onboarding"
             value={`${aggregates.avgContinuum.toFixed(0)} days`}
             sub="schema inferred + signed map"
             tone="ok"
@@ -293,7 +293,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
           </div>
           <div className="text-right">
             <div className="text-[10px] uppercase tracking-widest text-ink-dim">
-              Continuum
+              Runtime
             </div>
             <div className="mt-0.5 text-xl font-semibold text-signal-ok">
               {partner.continuumDays} days

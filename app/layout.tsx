@@ -4,9 +4,9 @@ import Sidebar from "@/components/Sidebar";
 import NotificationBar from "@/components/NotificationBar";
 
 export const metadata: Metadata = {
-  title: "Decision Mesh — Intelligence Layer",
+  title: "SwarmNexus v2 — Decision Mesh",
   description:
-    "Goal-driven, contract-based decision system for coordinating execution across systems and humans.",
+    "Goal-driven decision mesh: a runtime that coordinates execution across systems and humans.",
 };
 
 export default function RootLayout({

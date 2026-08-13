@@ -1,0 +1,6 @@
+#!/bin/sh
+# Drop Cursor's injected trailer so commits stay attributed to this repo's user.
+file="$1"
+tmp="$(mktemp)"
+grep -v '^Co-authored-by: Cursor <cursoragent@cursor.com>' "$file" > "$tmp"
+mv "$tmp" "$file"

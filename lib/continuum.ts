@@ -9,7 +9,7 @@ import type {
 } from "./types";
 
 // =============================================================
-// Continuum-specific mock data
+// Runtime mock data
 //   - Industry policy packs (Goal-Policy Compiler sector packs)
 //   - Partner onboarding runs (Universal Translation Cortex)
 //   - Physical assets + telemetry (Physical Execution layer)
@@ -385,7 +385,7 @@ export const PARTNERS: Partner[] = [
   },
 ];
 
-// ---- Physical assets (the bottom layer of the Continuum stack) ----
+// ---- Physical assets (the bottom layer of the runtime stack) ----
 
 export const PHYSICAL_ASSETS: PhysicalAsset[] = [
   {

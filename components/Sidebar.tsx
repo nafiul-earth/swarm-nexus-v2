@@ -48,9 +48,9 @@ export default function Sidebar() {
             <Activity className="w-4 h-4 text-white" />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight">Decision Mesh</div>
+            <div className="text-sm font-semibold tracking-tight">SwarmNexus</div>
             <div className="text-[10px] uppercase tracking-widest text-ink-dim">
-              Intelligence Layer
+              Decision mesh · v2
             </div>
           </div>
         </Link>

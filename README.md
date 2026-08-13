@@ -1,75 +1,72 @@
-# Decision Mesh — Intelligence Layer
+# SwarmNexus v2
 
-A goal-driven, contract-based decision system that coordinates execution across systems and humans dynamically.
+SwarmNexus is a **goal-driven decision mesh** — not a workflow engine, not an agent swarm, and not a chatbot.
 
-This is **not** a workflow engine. It is **not** an agent system. It is **not** a chatbot.
+A lost shipment, a fraud claim, a ransomware outbreak: those are not step lists. They need a **process** (goals, KPIs, policies, knowledge) and a **case** that starts thin and grows an execution contract as evidence arrives. Tasks are generated as a mesh. One intelligence layer scores confidence, flags missing information, and routes a human in when policy or uncertainty demands it.
 
-It is a runtime that:
+This repository is the **v2 demo client** for that model. There is no backend on GitHub Pages. Screens are driven by mock scenarios in `lib/mockData.ts` so you can walk the method without standing up a runtime.
 
-- separates **design-time** (a `Process` defines goals, KPIs, policies, knowledge) from **runtime** (a `Case` starts minimal and builds an `ExecutionContract` progressively),
-- generates a **decision mesh** of tasks dynamically — tasks, not steps,
-- runs a **single intelligence layer** that suggests, scores confidence, detects missing info, and routes decisions to humans when policy or uncertainty demands it.
+**Design-time → Runtime → Mesh → Compound**
 
-## Quick start
+| Stage | What happens |
+| --- | --- |
+| **Process** | A human defines goals, KPIs, policies, and knowledge. No flowchart. |
+| **Case** | An incident starts with whatever is known. The execution contract fills in as inputs arrive. |
+| **Mesh** | Tasks fan out in parallel (system, human, approval, external) — dependencies are hints, not a step machine. |
+| **Intelligence** | One layer suggests next work, scores confidence, and escalates when policy or uncertainty requires a person. |
+| **Evidence** | Every action is hashed into a replayable trail. What was learned can attach to the next case. |
+
+## What you can see in the demo
+
+Four processes drive the walkthrough (Apex Industries):
+
+1. **Supply chain operations** — missing high-value shipment  
+2. **Cyber incident response** — ransomware in finance  
+3. **Insurance claims** — suspected collision fraud  
+4. **Patent review** — disclosure of a quantum optimisation method  
+
+| Screen | Purpose |
+| --- | --- |
+| Today | Inbox of open work and signals |
+| Dashboard | Open cases, exposure, pending human actions |
+| Architecture | Three-layer runtime: business systems, cognitive substrate, physical execution |
+| Partner onboarding | Translation cortex — days, not weeks, to map a partner |
+| Policy packs | Sector packs (FDA, AS9100, IATF, GS1, EU AI Act) attachable to a process |
+| Physical layer | AMRs, docks, IoT — same runtime as the business systems above |
+| Processes | Goal / KPI / policy / knowledge builder and studio |
+| Cases | Adaptive form, live contract, decision mesh, intelligence panel |
+| Plan mode | Scored plan alternatives against KPI weights |
+| Knowledge | Captured rules and compounding context |
+| Replay & audit | Step a closed case; optional regulator-format translation |
+| Trust spine | Signed hash chain of decisions |
+| Executive | SLA risk, financial exposure, open decisions, confidence |
+
+## What this repo is not
+
+- Not a workflow engine — `dependsOn` is a parallel-graph hint
+- Not an agent runtime or swarm
+- Not auth, tenancy, or live connectors
+- Not production data — the demo is illustrative
+
+Those belong beside this UI. This app is the coordination surface.
+
+## Run the app
 
 ```bash
-cd decision-mesh-app
 npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Opens at [http://localhost:3000](http://localhost:3000). Node.js 20+ recommended.
 
-## What's in here
+## GitHub Pages
 
-```
-decision-mesh-app/
-├── app/
-│   ├── page.tsx                  # Dashboard
-│   ├── processes/                # Process list + builder
-│   ├── cases/                    # Case list, new, detail (3-panel)
-│   └── executive/page.tsx        # Executive view
-├── components/
-│   ├── ProcessBuilder.tsx        # Goals · KPIs · Policies · Knowledge
-│   ├── AdaptiveForm.tsx          # Progressive disclosure
-│   ├── ContractPanel.tsx         # Live execution contract
-│   ├── TaskMesh.tsx              # Decision mesh (tasks, parallel, simulated)
-│   ├── ActionPanel.tsx           # Pending human actions
-│   ├── IntelligencePanel.tsx     # Single intelligence layer
-│   ├── ActivityLog.tsx           # Audit trail
-│   ├── Sidebar.tsx
-│   ├── PageHeader.tsx
-│   ├── ConfidenceMeter.tsx
-│   └── Pill.tsx
-├── lib/
-│   ├── types.ts                  # Process, Case, Task, ExecutionContract...
-│   ├── mockData.ts               # Supply Chain Operations + Missing Shipment €140M
-│   ├── intelligenceEngine.ts     # The single intelligence layer
-│   ├── store.ts                  # Zustand state (no backend)
-│   └── format.ts
-└── tailwind.config.ts
+The **app** is what gets published (a static Next.js export), same pattern as a `gh-pages` deploy: a local script **or** the GitHub Action.
+
+```bash
+npm run deploy        # builds the app and pushes the gh-pages branch
 ```
 
-## How it demonstrates the model
+The Action (`.github/workflows/deploy.yml`) runs `npm run deploy` on every push to `main`.
 
-1. **Process Builder** (`/processes/proc-supply-chain-ops`) lets you add and remove goals, KPIs, policies, and knowledge rules. There is no flowchart, no step graph — just modular blocks of intent.
-2. **Case Detail** (`/cases/case-missing-shipment-140m`) is the centrepiece:
-   - **Left panel** — situation, an adaptive form with progressive disclosure (the "cargo temperature" and "preferred reroute hub" fields only unlock once you decide on partial delivery), and a live execution contract that regenerates as you edit inputs.
-   - **Centre panel** — the decision mesh: 11 tasks with status, type (system / human / approval / external), priority, confidence and uncertainty. Hit **Run sim** to watch tasks transition pending → running → completed in parallel.
-   - **Right panel** — pending human actions (3 approvals seeded) and the single intelligence layer surfacing next-task suggestions, missing-info prompts, policy checks, and confidence warnings.
-   - **Bottom panel** — audit trail showing system, intelligence, and human events.
-3. **Executive view** (`/executive`) rolls up SLA risk, financial exposure, open decisions, and average confidence.
-
-## Hard constraints respected
-
-- No agent terminology anywhere in the UI.
-- No workflow engine — `dependsOn` is a parallel-graph hint, not a step machine.
-- All policy gates surface as human actions, never as automatic state transitions.
-- The intelligence layer is **one** layer, not a swarm.
-
-## Next steps (not implemented in this prototype)
-
-- Persistence (currently in-memory Zustand)
-- Real auth and per-tenant processes
-- Replace the simulated `stepTasks` with a real action runtime
-- Multi-process executive aggregations
+Live: [https://nafiul-earth.github.io/swarm-nexus-v2/](https://nafiul-earth.github.io/swarm-nexus-v2/)

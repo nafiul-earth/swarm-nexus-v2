@@ -35,7 +35,7 @@ export default function DashboardPage() {
     <>
       <PageHeader
         eyebrow={SAMPLE_ORGANIZATION.name}
-        title="Decision Mesh dashboard"
+        title="SwarmNexus dashboard"
         subtitle={`${SAMPLE_ORGANIZATION.description ?? ""} Processes define decision logic. Cases evolve dynamically. The mesh coordinates execution across systems and humans.`}
         right={
           <div className="flex items-center gap-2">

@@ -70,7 +70,7 @@ export default function TrustSpinePage() {
           <Stat label="Human decisions" value={String(decisions)} tone="info" />
           <Stat
             label="Signing key"
-            value="continuum-runtime-key-04"
+            value="runtime-key-04"
             mono
             small
           />
@@ -162,8 +162,8 @@ export default function TrustSpinePage() {
 
         <div className="rounded-lg border border-border bg-bg-panel/40 p-4 text-xs text-ink-muted leading-relaxed max-w-3xl">
           Each entry's hash is derived from its content plus the previous
-          entry's hash — tamper-evident by construction. Real Continuum signs
-          at the runtime with a hardware-rooted key. Hashes shown here are the
+          entry's hash — tamper-evident by construction. A production runtime signs
+          with a hardware-rooted key. Hashes shown here are the
           deterministic FNV-1a 64-bit stand-in used in the prototype.
           Compatible with FDA 21 CFR Part 11, AS9100 audit, and EU AI Act
           post-market evidence formats.
