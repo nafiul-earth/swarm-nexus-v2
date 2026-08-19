@@ -1,5 +1,13 @@
 # Progress
 
+## 2026-08-19 — Editorial README (diagram-design template)
+
+- Rewrote `README.md` in the diagram-design gallery layout (hero PNGs + 3-up table).
+- Added self-contained diagrams: `docs/diagrams/{architecture,loop,layers}.html`.
+- Rasterized SVGs with Playwright (`scripts/export-diagrams.py`) → `docs/screenshots/*.png`.
+
+---
+
 ## 2026-08-13 — Publish SwarmNexus v2 to GitHub Pages
 
 - Stripped watsonx / Watson / IBM from UI copy and comments.

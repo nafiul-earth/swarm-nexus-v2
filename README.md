@@ -1,12 +1,90 @@
 # SwarmNexus v2
 
-SwarmNexus is a **goal-driven decision mesh** — not a workflow engine, not an agent swarm, and not a chatbot.
+**A goal-driven decision mesh. Not a workflow engine.**
 
-A lost shipment, a fraud claim, a ransomware outbreak: those are not step lists. They need a **process** (goals, KPIs, policies, knowledge) and a **case** that starts thin and grows an execution contract as evidence arrives. Tasks are generated as a mesh. One intelligence layer scores confidence, flags missing information, and routes a human in when policy or uncertainty demands it.
+![Design-time to compound](docs/screenshots/architecture.png)
 
-This repository is the **v2 demo client** for that model. There is no backend on GitHub Pages. Screens are driven by mock scenarios in `lib/mockData.ts` so you can walk the method without standing up a runtime.
+![The compounding loop](docs/screenshots/loop.png)
 
-**Design-time → Runtime → Mesh → Compound**
+_Every case writes back. The dashed lines are the compounding record — knowledge, evidence, and the next contract._
+
+A lost shipment, a fraud claim, a ransomware outbreak: those are not step lists. They need a **process** (goals, KPIs, policies, knowledge) and a **case** that starts thin and grows an execution contract as evidence arrives. Tasks fan out as a mesh. One intelligence layer scores confidence, flags missing information, and routes a human in when policy or uncertainty demands it.
+
+This repository is the **v2 demo client**. There is no backend on GitHub Pages. Screens are driven by mock scenarios in `lib/mockData.ts` so you can walk the method without standing up a runtime.
+
+No workflow engine. No agent swarm. No chatbot.
+
+---
+
+## Why I built it
+
+Every high-stakes incident I kept mapping ended up in the same trap: a workflow engine if the path was known, an agent swarm if it wasn't. Neither is how the work actually runs.
+
+A missing $140M shipment, ransomware in finance, a suspected fraud claim — the goals and policies exist before the case does. The case starts incomplete. Work fans out in parallel. A person is pulled in only when the score or the rule requires it. What was learned should attach to the next case, not live in a closed ticket.
+
+So this is a **decision mesh**, not a step machine. The demo is the coordination surface: process → case → mesh → intelligence → evidence.
+
+> _The highest-quality move is usually deletion._ The process is not a flowchart. The mesh is not a step machine. Accent is reserved for the 1–2 things the reader should look at first.
+
+![The method, stacked](docs/screenshots/layers.png)
+
+---
+
+## What it makes
+
+A static Next.js demo of the coordination surface — inbox, mesh, architecture, evidence. Screenshots from the running app.
+
+**Today** — what needs a person now
+
+![Today](docs/screenshots/app/today.png)
+
+**Dashboard** — open cases, exposure, pending actions
+
+![Dashboard](docs/screenshots/app/dashboard.png)
+
+**Architecture** — business systems, cognitive runtime, physical execution
+
+![Architecture](docs/screenshots/app/architecture.png)
+
+**Decision mesh** — €140M missing shipment, parallel tasks, human gate
+
+![Decision mesh](docs/screenshots/app/case-mesh.png)
+
+**Cases** — thin start, live contract
+
+![Cases](docs/screenshots/app/cases.png)
+
+**Processes** — goals, KPIs, policies, knowledge
+
+![Processes](docs/screenshots/app/processes.png)
+
+**Partner onboarding** — translation cortex, days not weeks
+
+![Partner onboarding](docs/screenshots/app/partners.png)
+
+**Policy packs** — FDA, AS9100, IATF, GS1, EU AI Act
+
+![Policy packs](docs/screenshots/app/policy-packs.png)
+
+**Physical layer** — AMRs, docks, IoT
+
+![Physical layer](docs/screenshots/app/physical.png)
+
+**Trust spine** — signed hash chain
+
+![Trust spine](docs/screenshots/app/trust-spine.png)
+
+**Executive** — SLA risk, exposure, confidence
+
+![Executive](docs/screenshots/app/executive.png)
+
+**Knowledge** — what compounds to the next case
+
+![Knowledge](docs/screenshots/app/knowledge.png)
+
+**Live demo:** [nafiul-earth.github.io/swarm-nexus-v2](https://nafiul-earth.github.io/swarm-nexus-v2/)
+
+The method, in five stages:
 
 | Stage | What happens |
 | --- | --- |
@@ -16,30 +94,14 @@ This repository is the **v2 demo client** for that model. There is no backend on
 | **Intelligence** | One layer suggests next work, scores confidence, and escalates when policy or uncertainty requires a person. |
 | **Evidence** | Every action is hashed into a replayable trail. What was learned can attach to the next case. |
 
-## What you can see in the demo
-
 Four processes drive the walkthrough (Apex Industries):
 
-1. **Supply chain operations** — missing high-value shipment  
-2. **Cyber incident response** — ransomware in finance  
-3. **Insurance claims** — suspected collision fraud  
-4. **Patent review** — disclosure of a quantum optimisation method  
+1. **Supply chain operations** — missing high-value shipment
+2. **Cyber incident response** — ransomware in finance
+3. **Insurance claims** — suspected collision fraud
+4. **Patent review** — disclosure of a quantum optimisation method
 
-| Screen | Purpose |
-| --- | --- |
-| Today | Inbox of open work and signals |
-| Dashboard | Open cases, exposure, pending human actions |
-| Architecture | Three-layer runtime: business systems, cognitive substrate, physical execution |
-| Partner onboarding | Translation cortex — days, not weeks, to map a partner |
-| Policy packs | Sector packs (FDA, AS9100, IATF, GS1, EU AI Act) attachable to a process |
-| Physical layer | AMRs, docks, IoT — same runtime as the business systems above |
-| Processes | Goal / KPI / policy / knowledge builder and studio |
-| Cases | Adaptive form, live contract, decision mesh, intelligence panel |
-| Plan mode | Scored plan alternatives against KPI weights |
-| Knowledge | Captured rules and compounding context |
-| Replay & audit | Step a closed case; optional regulator-format translation |
-| Trust spine | Signed hash chain of decisions |
-| Executive | SLA risk, financial exposure, open decisions, confidence |
+---
 
 ## What this repo is not
 
@@ -50,6 +112,8 @@ Four processes drive the walkthrough (Apex Industries):
 
 Those belong beside this UI. This app is the coordination surface.
 
+---
+
 ## Run the app
 
 ```bash
@@ -58,6 +122,8 @@ npm run dev
 ```
 
 Opens at [http://localhost:3000](http://localhost:3000). Node.js 20+ recommended.
+
+---
 
 ## GitHub Pages
 
