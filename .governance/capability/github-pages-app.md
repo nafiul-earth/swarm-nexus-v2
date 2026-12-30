@@ -13,4 +13,4 @@ The Next.js demo is statically exported and published to `gh-pages`.
 | Branch | `gh-pages` |
 | URL | https://nafiul-earth.github.io/swarm-nexus-v2/ |
 
-Dynamic routes (`/cases/[id]`, `/processes/[id]`, `/plan/[id]`, `/replay/[id]`, `/policy-packs/[id]`) are pre-rendered from `lib/staticIds.ts`.
+Dynamic routes (`/cases/[id]`, `/processes/[id]`, `/plan/[id]`, `/replay/[id]`, `/policy-packs/[id]`, `/tasks/[id]`) are pre-rendered from `lib/staticIds.ts`.

@@ -18,6 +18,7 @@ import {
   Lightbulb,
   History,
   Sparkles,
+  Workflow,
 } from "lucide-react";
 import clsx from "clsx";
 import { SAMPLE_ORGANIZATION } from "@/lib/mockData";
@@ -31,6 +32,7 @@ const NAV = [
   { href: "/physical", label: "Physical layer", icon: Factory },
   { href: "/processes", label: "Processes", icon: Network },
   { href: "/cases", label: "Cases", icon: Briefcase },
+  { href: "/tasks", label: "Task view", icon: Workflow },
   { href: "/plan", label: "Plan mode", icon: Sparkles },
   { href: "/knowledge", label: "Knowledge", icon: Lightbulb },
   { href: "/replay", label: "Replay & audit", icon: History },

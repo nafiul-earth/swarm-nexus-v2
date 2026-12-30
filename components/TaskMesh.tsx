@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   Circle,
-  Clock,
   CircleAlert,
   User,
   Cpu,
@@ -13,11 +13,8 @@ import {
   Play,
   Pause,
   Scale,
-  Users,
   Workflow,
 } from "lucide-react";
-import ApproverChain from "./ApproverChain";
-import TaskPipeline from "./TaskPipeline";
 import { PLAYBOOK_PHASES } from "@/lib/playbook";
 import clsx from "clsx";
 import { useStore } from "@/lib/store";
@@ -38,7 +35,6 @@ export default function TaskMesh({ caseId }: { caseId: string }) {
   const [running, setRunning] = useState(false);
   const [filter, setFilter] = useState<"all" | TaskStatus>("all");
 
-  // simulation: tick every 2.5s while running
   useSimulation(caseId, running);
 
   if (!c) return null;
@@ -62,6 +58,12 @@ export default function TaskMesh({ caseId }: { caseId: string }) {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <Link
+            href={`/tasks/${c.id}`}
+            className="text-xs px-2 py-1 rounded-md border border-border hover:border-accent/50 text-ink-muted hover:text-ink transition-colors"
+          >
+            Task view
+          </Link>
           <button
             onClick={() => tick(c.id)}
             className="text-xs px-2 py-1 rounded-md border border-border hover:border-accent/50 text-ink-muted hover:text-ink transition-colors"
@@ -127,18 +129,12 @@ export default function TaskMesh({ caseId }: { caseId: string }) {
   );
 }
 
-// ---------- task row ----------
-
 function TaskRow({ task, caseId }: { task: Task; caseId: string }) {
-  const [open, setOpen] = useState(false);
-  const approve = useStore((s) => s.approveTask);
-  const override = useStore((s) => s.overrideTask);
-
   return (
-    <li className="px-4 py-3 hover:bg-bg-subtle/40 transition-colors">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-start gap-3 text-left"
+    <li className="hover:bg-bg-subtle/40 transition-colors">
+      <Link
+        href={`/tasks/${caseId}?task=${encodeURIComponent(task.id)}`}
+        className="w-full flex items-start gap-3 text-left px-4 py-3"
       >
         <StatusIcon status={task.status} />
         <div className="flex-1 min-w-0">
@@ -160,7 +156,7 @@ function TaskRow({ task, caseId }: { task: Task; caseId: string }) {
             {task.pipeline && (
               <span
                 className="inline-flex items-center gap-1 text-[10px] text-accent-glow"
-                title="Pipeline available"
+                title="Opens in task view"
               >
                 <Workflow className="w-3 h-3" />
                 pipeline · v{task.pipeline.pipelineVersion}
@@ -186,77 +182,7 @@ function TaskRow({ task, caseId }: { task: Task; caseId: string }) {
           </div>
           <ConfidenceBar value={task.confidence} status={task.status} />
         </div>
-      </button>
-
-      {open && (
-        <div className="mt-3 ml-7 space-y-3">
-          {task.pipeline && (
-            <TaskPipeline caseId={caseId} task={task} />
-          )}
-          {task.assignedKind && (
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase tracking-widest text-ink-dim">
-                Assigned to
-              </span>
-              <AssignedKindPill kind={task.assignedKind} />
-              {task.assignedTo && (
-                <span className="text-xs text-ink-muted">{task.assignedTo}</span>
-              )}
-            </div>
-          )}
-          {task.approvers && task.approvers.length > 0 && (
-            <ApproverChain
-              caseId={caseId}
-              taskId={task.id}
-              approvers={task.approvers}
-            />
-          )}
-          {task.evidence && task.evidence.length > 0 && (
-            <div className="rounded-md border border-border bg-bg-subtle/60 p-2">
-              <div className="text-[10px] uppercase tracking-widest text-ink-dim mb-1">
-                Evidence
-              </div>
-              <ul className="space-y-0.5">
-                {task.evidence.map((e, i) => (
-                  <li
-                    key={i}
-                    className="text-xs text-ink-muted flex gap-2 items-start"
-                  >
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-accent shrink-0" />
-                    <span>{e}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-2">
-            {task.type === "approval" && task.status !== "completed" && (
-              <button
-                onClick={() => approve(caseId, task.id)}
-                className="text-xs px-2.5 py-1 rounded-md bg-signal-ok/15 border border-signal-ok/30 text-signal-ok"
-              >
-                Approve
-              </button>
-            )}
-            {task.status !== "completed" && (
-              <button
-                onClick={() => override(caseId, task.id, "completed")}
-                className="text-xs px-2.5 py-1 rounded-md bg-accent/15 border border-accent/30 text-accent-glow"
-              >
-                Override → completed
-              </button>
-            )}
-            {task.status !== "blocked" && task.status !== "completed" && (
-              <button
-                onClick={() => override(caseId, task.id, "blocked")}
-                className="text-xs px-2.5 py-1 rounded-md border border-border text-ink-muted hover:border-signal-warn/40 hover:text-signal-warn"
-              >
-                Mark blocked
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      </Link>
     </li>
   );
 }
@@ -295,29 +221,6 @@ function TaskTypePill({ type }: { type: Task["type"] }) {
   );
 }
 
-function AssignedKindPill({
-  kind,
-}: {
-  kind?: Task["assignedKind"];
-}) {
-  if (!kind) return null;
-  const map = {
-    individual: { tone: "neutral" as const, icon: <User className="w-3 h-3" /> },
-    team: { tone: "info" as const, icon: <Users className="w-3 h-3" /> },
-    external: {
-      tone: "violet" as const,
-      icon: <ExternalLink className="w-3 h-3" />,
-    },
-  };
-  const m = map[kind];
-  return (
-    <Pill tone={m.tone} className="text-[10px]">
-      {m.icon}
-      {kind}
-    </Pill>
-  );
-}
-
 function UncertaintyPill({ u }: { u: Task["uncertainty"] }) {
   const tone = u === "high" ? "danger" : u === "medium" ? "warn" : "ok";
   return <Pill tone={tone}>uncertainty: {u}</Pill>;
@@ -352,10 +255,6 @@ function ConfidenceBar({
   );
 }
 
-// ---------- simulation hook ----------
-
-import { useEffect, useRef } from "react";
-
 function useSimulation(caseId: string, on: boolean) {
   const tick = useStore((s) => s.tick);
   const ref = useRef<number | null>(null);
@@ -370,7 +269,6 @@ function useSimulation(caseId: string, on: boolean) {
     ref.current = window.setInterval(() => tick(caseId), 2500);
     return () => {
       if (ref.current !== null) window.clearInterval(ref.current);
-      ref.current = null;
     };
   }, [on, caseId, tick]);
 }

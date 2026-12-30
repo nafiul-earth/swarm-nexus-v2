@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { notFound, useParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -8,7 +9,9 @@ import {
   CheckCircle2,
   History,
   Sparkles,
+  Workflow,
 } from "lucide-react";
+import clsx from "clsx";
 import { useStore } from "@/lib/store";
 import PageHeader from "@/components/PageHeader";
 import Pill from "@/components/Pill";
@@ -24,6 +27,19 @@ import ActionPanel from "@/components/ActionPanel";
 import ActivityLog from "@/components/ActivityLog";
 import { formatEUR } from "@/lib/format";
 
+const TABS = [
+  { id: "lifecycle", label: "Lifecycle" },
+  { id: "situation", label: "Situation" },
+  { id: "form", label: "Adaptive form" },
+  { id: "contract", label: "Contract" },
+  { id: "mesh", label: "Decision mesh" },
+  { id: "actions", label: "Actions" },
+  { id: "intelligence", label: "Intelligence" },
+  { id: "activity", label: "Activity" },
+] as const;
+
+type TabId = (typeof TABS)[number]["id"];
+
 export default function CaseDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id as string;
@@ -33,11 +49,14 @@ export default function CaseDetailPage() {
   );
   const escalateCase = useStore((s) => s.escalateCase);
   const resolveCase = useStore((s) => s.resolveCase);
+  const [tab, setTab] = useState<TabId>("mesh");
 
   if (!c) {
     if (typeof window !== "undefined") notFound();
     return null;
   }
+
+  const fill = tab === "mesh" || tab === "activity";
 
   return (
     <div className="flex flex-col h-screen">
@@ -53,6 +72,13 @@ export default function CaseDetailPage() {
             >
               <Sparkles className="w-3 h-3" />
               Plan view
+            </Link>
+            <Link
+              href={`/tasks/${c.id}`}
+              className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md border border-border text-ink-muted hover:text-ink hover:border-accent/40"
+            >
+              <Workflow className="w-3 h-3" />
+              Task view
             </Link>
             <Link
               href={`/replay/${c.id}`}
@@ -124,19 +150,43 @@ export default function CaseDetailPage() {
         }
       />
 
-      <div className="px-3 pt-3">
-        <LifecycleBar caseId={c.id} />
+      <div
+        role="tablist"
+        aria-label="Case sections"
+        className="flex items-center gap-1 px-3 pt-3 overflow-x-auto shrink-0"
+      >
+        {TABS.map((item) => (
+          <button
+            key={item.id}
+            role="tab"
+            aria-selected={tab === item.id}
+            onClick={() => setTab(item.id)}
+            className={clsx(
+              "text-xs px-3 py-1.5 rounded-md border whitespace-nowrap transition-colors",
+              tab === item.id
+                ? "border-accent/40 bg-accent/15 text-accent-glow"
+                : "border-border text-ink-muted hover:text-ink hover:border-accent/30"
+            )}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      {/* main 3-panel layout */}
-      <div className="flex-1 grid grid-cols-12 gap-3 p-3 min-h-0 overflow-hidden">
-        {/* LEFT PANEL: situation + adaptive form + contract */}
-        <div className="col-span-12 lg:col-span-4 xl:col-span-3 flex flex-col gap-3 min-h-0 overflow-auto pb-1">
+      <div
+        className={clsx(
+          "flex-1 min-h-0 p-3",
+          fill ? "overflow-hidden flex flex-col" : "overflow-auto"
+        )}
+      >
+        {tab === "lifecycle" && <LifecycleBar caseId={c.id} />}
+
+        {tab === "situation" && (
           <Section title="Situation">
             <div className="text-sm text-ink-muted leading-snug">
               {c.description}
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2">
               <Mini label="Risk" value={c.riskLevel} />
               <Mini
                 label="Impact"
@@ -204,31 +254,36 @@ export default function CaseDetailPage() {
               </div>
             )}
           </Section>
+        )}
 
+        {tab === "form" && (
           <Section title="">
             <AdaptiveForm caseId={c.id} />
           </Section>
+        )}
 
-          <ContractPanel caseId={c.id} />
-        </div>
+        {tab === "contract" && (
+          <Section title="">
+            <ContractPanel caseId={c.id} />
+          </Section>
+        )}
 
-        {/* CENTER PANEL: decision mesh */}
-        <div className="col-span-12 lg:col-span-5 xl:col-span-6 flex flex-col min-h-0 rounded-lg border border-border bg-bg-panel/60 overflow-hidden">
-          <TaskMesh caseId={c.id} />
-        </div>
+        {tab === "mesh" && (
+          <div className="flex-1 min-h-0 rounded-lg border border-border bg-bg-panel/60 overflow-hidden">
+            <TaskMesh caseId={c.id} />
+          </div>
+        )}
 
-        {/* RIGHT PANEL: intelligence + actions */}
-        <div className="col-span-12 lg:col-span-3 xl:col-span-3 flex flex-col gap-3 min-h-0 overflow-auto pb-1">
-          <ActionPanel caseId={c.id} />
-          <IntelligencePanel caseId={c.id} />
-        </div>
+        {tab === "actions" && <ActionPanel caseId={c.id} />}
+
+        {tab === "intelligence" && <IntelligencePanel caseId={c.id} />}
+
+        {tab === "activity" && (
+          <div className="flex-1 min-h-0">
+            <ActivityLog caseId={c.id} />
+          </div>
+        )}
       </div>
-
-      {/* BOTTOM PANEL: activity */}
-      <div className="px-3 pb-3 h-44 shrink-0">
-        <ActivityLog caseId={c.id} />
-      </div>
-
     </div>
   );
 }

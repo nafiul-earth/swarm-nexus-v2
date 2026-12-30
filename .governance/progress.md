@@ -1,5 +1,20 @@
 # Progress
 
+## 2026-12-30 — Restore local styles after a production build
+
+- A production `next build` overwrote `.next` while `next dev` was still running, so CSS and JS returned 404 and the UI rendered unstyled.
+- Cleared `.next` and restarted the dev server. Dashboard, case tabs, and Task view load with styles again.
+
+---
+
+## 2026-12-30 — Case tabs and task view
+
+- Case detail sections are tabs, one section per tab.
+- Task pipelines moved to `/tasks` and `/tasks/[id]`, with a Task view sidebar item.
+- Mesh rows open Task view instead of expanding the pipeline inline.
+
+---
+
 ## 2026-08-19 — Editorial README (diagram-design template)
 
 - Rewrote `README.md` in the diagram-design gallery layout (hero PNGs + 3-up table).
